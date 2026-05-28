@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe - Платформа аренды спортивного инвентаря (блоки с границами)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e9ecef;
+            padding: 30px 20px;
+        }
+        /* общий контейнер для макетов */
+        .wireframes {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        /* стиль для каждой страницы-макета */
+        .page-mockup {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 20px;
+            transition: 0.2s;
+        }
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 3px solid #2c3e50;
+            display: inline-block;
+        }
+        /* общие стили для блоков — у всех будет рамка и подпись */
+        .block {
+            border: 2px dashed #2c3e50;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 12px;
+            margin: 12px;
+            position: relative;
+        }
+        .block::before {
+            content: attr(data-label);
+            position: absolute;
+            top: -12px;
+            left: 12px;
+            background: white;
+            padding: 0 8px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #2c3e50;
+            border-radius: 20px;
+            font-family: monospace;
+        }
+        /* сетки и внутренние отступы */
+        .flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 10px;
+        }
+        .card-item {
+            background: white;
+        }
+        .item-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .auth-group {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .auth-card {
+            flex: 1;
+            min-width: 260px;
+        }
+        /* для маленьких внутренних блоков */
+        .inner-block {
+            border: 1px solid #adb5bd;
+            background: #eef2f3;
+            border-radius: 8px;
+            padding: 8px;
+            margin: 8px 0;
+            position: relative;
+        }
+        .inner-block::before {
+            content: attr(data-label);
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background: white;
+            font-size: 0.7rem;
+            padding: 0 6px;
+            color: #495057;
+        }
+        .badge-mock {
+            display: inline-block;
+            background: #f1c40f;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+        }
+        hr {
+            margin: 20px 0;
+        }
+        .footer-note {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #6c757d;
+            text-align: center;
+        }
+        button.mock-btn {
+            background: #3498db;
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            width: 100%;
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+<div class="wireframes">
+
+    <!-- 1. ГЛАВНАЯ СТРАНИЦА (КАТАЛОГ) -->
+    <div class="page-mockup">
+        <div class="page-title">Главная страница – каталог с фильтрацией</div>
+        <!-- Блок: хедер (навигация) -->
+        <div class="block" data-label="Блок: навигационная панель (navbar)">
+            <div style="display: flex; justify-content: space-between;">
+                <div class="inner-block" data-label="Логотип / бренд">SportRental</div>
+                <div class="inner-block" data-label="Меню навигации">Каталог | Вход | Регистрация</div>
+            </div>
+        </div>
+
+        <!-- Блок: панель фильтров -->
+        <div class="block" data-label="Блок: панель фильтрации товаров">
+            <div class="flex-row">
+                <div class="inner-block" data-label="Фильтр: вид спорта">Выпадающий список (виды спорта)</div>
+                <div class="inner-block" data-label="Фильтр: бренд">Выпадающий список (бренды)</div>
+                <div class="inner-block" data-label="Фильтр: состояние">Выпадающий список (новый/хороший/средний)</div>
+                <div class="inner-block" data-label="Фильтр: цена от">Поле ввода (число)</div>
+                <div class="inner-block" data-label="Фильтр: цена до">Поле ввода (число)</div>
+            </div>
+        </div>
+
+        <!-- Блок: сетка товаров -->
+        <div class="block" data-label="Блок: каталог (сетка карточек товаров)">
+            <div class="grid-cards">
+                <!-- Одна карточка товара -->
+                <div class="block" data-label="Карточка товара">
+                    <div class="inner-block" data-label="Изображение товара">[Фото]</div>
+                    <div class="inner-block" data-label="Название товара">Футбольный мяч Nike</div>
+                    <div class="inner-block" data-label="Цена за день">500 ₽/день</div>
+                    <div class="inner-block" data-label="Кнопка действия">Кнопка "Подробнее"</div>
+                </div>
+                <div class="block" data-label="Карточка товара">
+                    <div class="inner-block" data-label="Изображение товара">[Фото]</div>
+                    <div class="inner-block" data-label="Название товара">Теннисная ракетка</div>
+                    <div class="inner-block" data-label="Цена за день">1200 ₽/день</div>
+                    <div class="inner-block" data-label="Кнопка действия">Кнопка "Подробнее"</div>
+                </div>
+                <div class="block" data-label="Карточка товара">
+                    <div class="inner-block" data-label="Изображение товара">[Фото]</div>
+                    <div class="inner-block" data-label="Название товара">Горный велосипед</div>
+                    <div class="inner-block" data-label="Цена за день">1500 ₽/день</div>
+                    <div class="inner-block" data-label="Кнопка действия">Кнопка "Подробнее"</div>
+                </div>
+                <div class="block" data-label="Карточка товара">
+                    <div class="inner-block" data-label="Изображение товара">[Фото]</div>
+                    <div class="inner-block" data-label="Название товара">Горные лыжи</div>
+                    <div class="inner-block" data-label="Цена за день">2000 ₽/день</div>
+                    <div class="inner-block" data-label="Кнопка действия">Кнопка "Подробнее"</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-note">Рис. 1 – Wireframe главной страницы (каталог)</div>
+    </div>
+
+    <!-- 2. СТРАНИЦА ТОВАРА И БРОНИРОВАНИЯ -->
+    <div class="page-mockup">
+        <div class="page-title">Страница товара с формой бронирования</div>
+        <!-- Хедер (кратко, но можно повторить) -->
+        <div class="block" data-label="Блок: навигационная панель (аналогично)">[Логотип и ссылки]</div>
+
+        <div class="block" data-label="Блок: детальная информация о товаре и бронирование">
+            <div class="item-detail-grid">
+                <div class="block" data-label="Блок: изображение товара">
+                    <div class="inner-block" data-label="Фотография товара">[Крупное фото]</div>
+                </div>
+                <div class="block" data-label="Блок: описание и характеристики товара">
+                    <div class="inner-block" data-label="Название товара">Футбольный мяч Nike Strike</div>
+                    <div class="inner-block" data-label="Описание">Официальный мяч для матчей</div>
+                    <div class="inner-block" data-label="Цена">500 ₽/день</div>
+                    <div class="inner-block" data-label="Состояние">Новый</div>
+                    <div class="inner-block" data-label="Адрес выдачи">Москва, ул. Спортивная, 10</div>
+                </div>
+            </div>
+            <div class="block" data-label="Блок: форма бронирования">
+                <div class="inner-block" data-label="Поле: дата начала">[Календарь]</div>
+                <div class="inner-block" data-label="Поле: дата окончания">[Календарь]</div>
+                <div class="inner-block" data-label="Поле: пункт выдачи">Текстовое поле ввода</div>
+                <div class="inner-block" data-label="Кнопка бронирования">Зелёная кнопка "Забронировать"</div>
+            </div>
+        </div>
+        <div class="footer-note">Рис. 2 – Wireframe карточки товара и бронирования</div>
+    </div>
+
+    <!-- 3. СТРАНИЦА ОПЛАТЫ -->
+    <div class="page-mockup">
+        <div class="page-title">Страница оплаты бронирования</div>
+        <div class="block" data-label="Навигационная панель">[та же, что на всех страницах]</div>
+
+        <div class="block" data-label="Блок: центр оплаты">
+            <div class="inner-block" data-label="Заголовок">Оплата бронирования №123</div>
+            <div class="inner-block" data-label="Сумма без страховки">1500 ₽</div>
+            <div class="inner-block" data-label="Чекбокс страховка">[ ] Добавить страховку (+10%)</div>
+            <div class="inner-block" data-label="Итоговая сумма">1650 ₽</div>
+            <div class="inner-block" data-label="Кнопка оплаты">Зелёная кнопка "Оплатить"</div>
+        </div>
+        <div class="footer-note">Рис. 3 – Wireframe страницы оплаты со страховкой</div>
+    </div>
+
+    <!-- 4. ЛИЧНЫЙ КАБИНЕТ (ПРОФИЛЬ) -->
+    <div class="page-mockup">
+        <div class="page-title">Личный кабинет – мои бронирования</div>
+        <div class="block" data-label="Навигационная панель">[та же, плюс приветствие пользователя]</div>
+
+        <div class="block" data-label="Заголовок страницы">Мои бронирования</div>
+
+        <div class="block" data-label="Список бронирований">
+            <!-- одно бронирование -->
+            <div class="block" data-label="Запись бронирования №1">
+                <div class="inner-block" data-label="Название товара">Футбольный мяч Nike</div>
+                <div class="inner-block" data-label="Период аренды">С 10.06.2025 по 12.06.2025</div>
+                <div class="inner-block" data-label="Статус"><span class="badge-mock">Ожидает оплаты</span></div>
+                <div class="inner-block" data-label="Сумма">1500 ₽</div>
+                <div class="inner-block" data-label="Кнопка отмены">Красная кнопка "Отменить"</div>
+            </div>
+            <div class="block" data-label="Запись бронирования №2">
+                <div class="inner-block" data-label="Название товара">Теннисная ракетка</div>
+                <div class="inner-block" data-label="Период аренды">С 15.07.2025 по 17.07.2025</div>
+                <div class="inner-block" data-label="Статус"><span class="badge-mock" style="background:#3498db;">Оплачено</span></div>
+                <div class="inner-block" data-label="Сумма">3600 ₽</div>
+                <div class="inner-block" data-label="Кнопка отмены">Красная кнопка "Отменить"</div>
+            </div>
+            <div class="block" data-label="Запись бронирования №3">
+                <div class="inner-block" data-label="Название товара">Велосипед</div>
+                <div class="inner-block" data-label="Период аренды">С 01.08.2025 по 05.08.2025</div>
+                <div class="inner-block" data-label="Статус"><span class="badge-mock" style="background:#95a5a6;">Завершено</span></div>
+                <div class="inner-block" data-label="Сумма">6000 ₽</div>
+                <!-- кнопки отмены нет, т.к. завершено -->
+            </div>
+        </div>
+        <div class="footer-note">Рис. 4 – Wireframe страницы профиля</div>
+    </div>
+
+    <!-- 5. АУТЕНТИФИКАЦИЯ (ВХОД / РЕГИСТРАЦИЯ) -->
+    <div class="page-mockup">
+        <div class="page-title">Страницы входа и регистрации</div>
+        <div class="block" data-label="Навигационная панель">[та же, ссылки Вход/Регистрация активны]</div>
+
+        <div class="auth-group">
+            <div class="auth-card">
+                <div class="block" data-label="Форма входа">
+                    <div class="inner-block" data-label="Заголовок">Вход</div>
+                    <div class="inner-block" data-label="Поле Email">[Поле ввода email]</div>
+                    <div class="inner-block" data-label="Поле Пароль">[Поле ввода пароля]</div>
+                    <div class="inner-block" data-label="Кнопка входа">Тёмно-синяя кнопка "Войти"</div>
+                </div>
+            </div>
+            <div class="auth-card">
+                <div class="block" data-label="Форма регистрации">
+                    <div class="inner-block" data-label="Заголовок">Регистрация</div>
+                    <div class="inner-block" data-label="Поле Имя">[Поле ввода имени]</div>
+                    <div class="inner-block" data-label="Поле Email">[Поле ввода email]</div>
+                    <div class="inner-block" data-label="Поле Пароль">[Поле ввода пароля]</div>
+                    <div class="inner-block" data-label="Поле Телефон">[Поле ввода телефона]</div>
+                    <div class="inner-block" data-label="Кнопка регистрации">Тёмно-синяя кнопка "Зарегистрироваться"</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-note">Рис. 5 – Wireframe форм аутентификации</div>
+    </div>
+
+    <div class="footer-note" style="margin-top: 20px; font-style: italic; text-align: left;">
+        <strong>Условные обозначения:</strong> Каждый блок с пунктирной рамкой и подписью – функциональная группа элементов. Внутри находятся более мелкие блоки (кнопки, поля, текст). Это схематичное изображение отражает структуру интерфейса.
+    </div>
+</div>
+</body>
+</html>
